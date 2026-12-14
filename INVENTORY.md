@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Data** | 2026-12-14 (leituras feitas ~19:30 UTC) |
-| **Conta** | 133258064520 |
+| **Conta** | <account-id> |
 | **Região** | us-east-1 (N. Virginia) |
-| **Identidade** | `arn:aws:iam::133258064520:user/novapay-agent` (confirmada com `sts get-caller-identity`) |
+| **Identidade** | `arn:aws:iam::xxxxxxxxx:user/novapay-agent` (confirmada com `sts get-caller-identity`) |
 | **Método** | Somente leitura (Módulo 1), via boto3. Nada foi criado, alterado, marcado com tag, ligado, desligado ou apagado. |
 | **Base de preço** | Price List API (`pricing get-products`, us-east-1), preço público on-demand de us-east-1, **sem Free Tier de 12 meses e sem impostos**. Faixas que a própria Price List publica a $0 (ex.: primeiros 62 budget-days com ações) foram respeitadas e estão sinalizadas. |
 
@@ -47,9 +47,9 @@ foram criados por `novapay-platform` em 2026-12-10 entre 18:35:08 e 18:35:24, fo
 
 | # | Nome | Tipo | Origem | Em uso? | US$/mês |
 |---|---|---|---|---|---|
-| 4 | `novapay-web-133258064520` | AWS::S3::Bucket | na stack | sim: 14 objetos (107 KB), origem `web` do CloudFront; bloqueio público total, `IsPublic: False` | $0,00 (e) (≈ $0,000002) |
-| 5 | `novapay-web-133258064520` (WebBucketPolicy) | AWS::S3::BucketPolicy | na stack | sim: só `cloudfront.amazonaws.com` pode `s3:GetObject` | $0,00 [2] |
-| 6 | `novapay-receipts-133258064520` | AWS::S3::Bucket | na stack | sim: 495 objetos em `receipts/` (615 KB), o mais novo de hoje 19:13 UTC | $0,00 (e) (≈ $0,00001; requisições não medidas) |
+| 4 | `novapay-web-<account-id>` | AWS::S3::Bucket | na stack | sim: 14 objetos (107 KB), origem `web` do CloudFront; bloqueio público total, `IsPublic: False` | $0,00 (e) (≈ $0,000002) |
+| 5 | `novapay-web-<account-id>` (WebBucketPolicy) | AWS::S3::BucketPolicy | na stack | sim: só `cloudfront.amazonaws.com` pode `s3:GetObject` | $0,00 [2] |
+| 6 | `novapay-receipts-<account-id>` | AWS::S3::Bucket | na stack | sim: 495 objetos em `receipts/` (615 KB), o mais novo de hoje 19:13 UTC | $0,00 (e) (≈ $0,00001; requisições não medidas) |
 | 7 | `PublicReceipts` (política no bucket de recibos) | S3 bucket policy | **feito à mão** | sim: está ativa e torna o bucket público (ver Surpresa 1) | $0,00 [2] |
 
 ### API
@@ -73,7 +73,7 @@ foram criados por `novapay-platform` em 2026-12-10 entre 18:35:08 e 18:35:24, fo
 | 17 | `novapay-payments` | AWS::DynamoDB::Table | na stack | sim: PAY_PER_REQUEST, 491 itens, 495 WRU / 3,5 RRU | $0,00 (e) (≈ $0,002) |
 | 18 | `novapay-payouts` | AWS::DynamoDB::Table | na stack | sim: PAY_PER_REQUEST, 22 itens, 22 WRU / 0 RRU | $0,00 (e) (≈ $0,0001) |
 | 19 | `novapay-refunds` | AWS::DynamoDB::Table | na stack | às vezes: PAY_PER_REQUEST, 4 itens, 4 WRU / 0 RRU | $0,00 (e) |
-| 20 | `novapay-backups-133258064520` | AWS::S3::Bucket | na stack | não: 0 objetos; bloqueio público total, sem política | $0,00 [3] |
+| 20 | `novapay-backups-<account-id>` | AWS::S3::Bucket | na stack | não: 0 objetos; bloqueio público total, sem política | $0,00 [3] |
 
 ### Eventos e monitoramento
 
